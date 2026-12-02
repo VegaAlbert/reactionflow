@@ -1,0 +1,69 @@
+{
+  "pack": "GTA 6 con gameplay: récords de ventas y el secreto de Tommy Vercetti (2 de diciembre de 2026)",
+  "datos_a": "2026-12-02",
+  "marca": "GTA VI",
+  "fuentes_video": {
+    "extended_look": "https://media-rockstargames-com.akamaized.net/VI/downloads/videos/GTAVI_An_Extended_Look/GTAVI_An_Extended_Look.mp4"
+  },
+  "capturas": {"credito": "Gameplay: Rockstar Games (PS5)"},
+  "fuentes": [
+    "Gameplay: vídeo oficial 'GTA VI: An Extended Look' del kit de prensa de Rockstar Games (capturado en PS5)",
+    "32,5 M de copias antes de salir y 3.790 M$ en ventas el primer día: Take-Two (formulario 8-K, 20 nov 2026); Kotaku, The Next Web, Game Developer",
+    "GTA V, unos 815 M$ el primer día (estimación citada por la prensa)",
+    "53 M de copias en la primera semana, ~75 % en PS5: estimación de Alinea Analytics (no oficial)",
+    "Caída de Take-Two en bolsa tras el lanzamiento: Revista Mercado",
+    "Easter egg de Tommy Vercetti (torre de Key Lento, 12 subestaciones, 'Life is passing me by', portal en Turtle Head, Malibu Club estilo PS2, camisa y moto): Dexerto, VICE, Sportskeeda, GTA BOOM"
+  ],
+  "videos": [
+    {
+      "id": "01_record_historico",
+      "gato": true,
+      "paleta": "noche",
+      "titulo_publicacion": "GTA 6 ya es el MAYOR lanzamiento de la historia 🤑",
+      "descripcion": "Datos oficiales de Take-Two: 32,5 millones de copias antes de salir y 3.790 millones de dólares gastados el primer día, récord de todo el entretenimiento. GTA V hizo unos 815 millones. Según Alinea (estimación), 53 millones en la primera semana. Gameplay: Rockstar Games.",
+      "hashtags": "#gta6 #gtavi #rockstargames #gaming #ps5 #parati #fyp",
+      "escenas": [
+        {"tipo": "titular", "texto": "RÉCORD HISTÓRICO", "sub": "el mayor lanzamiento de la historia", "video": "extended_look", "desde": 1130, "foco": 0.5,
+         "voz": "GTA seis ya es oficialmente el mayor lanzamiento de la historia del entretenimiento. No solo de videojuegos: de todo."},
+        {"tipo": "dato", "grande": "32,5 M", "texto": "copias vendidas antes de salir", "video": "extended_look", "desde": 510, "foco": 0.5,
+         "voz": "Treinta y dos millones y medio de copias vendidas antes de salir. Dato oficial de Take-Two."},
+        {"tipo": "dato", "grande": "3.790 M$", "texto": "gastados el primer día", "video": "extended_look", "desde": 848, "foco": 0.45,
+         "voz": "Y el primer día, los jugadores se gastaron tres mil setecientos noventa millones de dólares."},
+        {"tipo": "comparar", "izq": {"titulo": "GTA V", "grande": "815 M$", "nota": "1.er día (aprox.)"}, "der": {"titulo": "GTA 6", "grande": "3.790 M$", "nota": "1.er día"},
+         "video": "extended_look", "desde": 1088, "foco": 0.5,
+         "voz": "Para que te hagas una idea: GTA cinco hizo unos ochocientos quince millones en su primer día. Casi cinco veces menos."},
+        {"tipo": "dato", "grande": "53 M", "texto": "en una semana (estimación de Alinea)", "video": "extended_look", "desde": 1108, "foco": 0.5,
+         "voz": "Y según la consultora Alinea, en la primera semana iría por cincuenta y tres millones. Tres de cada cuatro, en PlayStation cinco."},
+        {"tipo": "foto", "texto": "¿Y en bolsa?", "sub": "las acciones de Take-Two… ¡bajaron!", "video": "extended_look", "desde": 1566, "foco": 0.5,
+         "voz": "Lo más curioso: aun así, las acciones de Take-Two bajaron. Los inversores quieren saber cuánto va a durar."},
+        {"tipo": "cierre", "texto": "¿Ya lo tienes?", "video": "extended_look", "desde": 1228, "foco": 0.4,
+         "voz": "¿Tú ya lo tienes, o esperas a que baje de precio? ¡Miau!"}
+      ]
+    },
+    {
+      "id": "02_secreto_tommy_vercetti",
+      "gato": true,
+      "paleta": "atardecer",
+      "titulo_publicacion": "El SECRETO de Tommy Vercetti en GTA 6 🌴 te lleva al Vice City de PS2",
+      "descripcion": "El easter egg más loco de GTA 6: empieza en una torre de radio de Key Lento, recorres 12 subestaciones, las pistas forman el truco 'Life is passing me by' de Vice City y un portal en Turtle Head te lleva al Malibu Club con gráficos de PS2. Premio: la camisa hawaiana de Tommy y su moto. Gameplay: Rockstar Games.",
+      "hashtags": "#gta6 #gtavi #easteregg #vicecity #tommyvercetti #gaming #parati",
+      "escenas": [
+        {"tipo": "titular", "texto": "EL SECRETO DE TOMMY", "sub": "escondido en GTA 6", "video": "extended_look", "desde": 748, "foco": 0.5,
+         "voz": "GTA seis esconde un secreto que te lleva de vuelta al Vice City de dos mil dos."},
+        {"tipo": "lista", "titulo": "Cómo empieza", "items": ["Torre de radio de Key Lento", "12 subestaciones eléctricas", "Pistas por toda Leonida"],
+         "video": "extended_look", "desde": 1028, "foco": 0.5,
+         "voz": "Empieza en una torre de radio en Key Lento. Desde ahí, tienes que recorrer doce subestaciones eléctricas por toda Leonida."},
+        {"tipo": "cita", "texto": "Life is passing me by", "autor": "truco de GTA Vice City", "video": "extended_look", "desde": 368, "foco": 0.5,
+         "voz": "Las pistas forman una frase: Life is passing me by. Un truco del Vice City original, el que adelantaba el tiempo."},
+        {"tipo": "titular", "texto": "UN PORTAL", "sub": "en la central de Turtle Head", "video": "extended_look", "desde": 1208, "foco": 0.5,
+         "voz": "Al final, en la central eléctrica de Turtle Head, se abre un portal."},
+        {"tipo": "foto", "texto": "Malibu Club", "sub": "con gráficos de PlayStation 2", "video": "extended_look", "desde": 1248, "foco": 0.45,
+         "voz": "Y apareces en el Malibu Club... ¡con gráficos de PlayStation dos!"},
+        {"tipo": "lista", "titulo": "Te llevas", "items": ["Camisa hawaiana de Tommy", "Su moto"], "video": "extended_look", "desde": 1090, "foco": 0.5,
+         "voz": "Y te llevas la camisa hawaiana azul de Tommy Vercetti, y su moto."},
+        {"tipo": "cierre", "texto": "¿Lo has encontrado?", "video": "extended_look", "desde": 1548, "foco": 0.5,
+         "voz": "¿Tú ya lo has encontrado? Cuéntamelo en comentarios. ¡Miau!"}
+      ]
+    }
+  ]
+}

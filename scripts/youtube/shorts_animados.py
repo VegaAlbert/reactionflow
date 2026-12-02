@@ -21,6 +21,11 @@ dibujan por código (atardecer, noche, playa)... salvo que la escena lleve
 Ken Burns) y oscurecida para que se lea el texto. "foco" (0 a 1) dice qué
 parte de la imagen horizontal se ve en el vídeo vertical (0,5 = el centro).
 
+En vez de "imagen", una escena puede llevar "video" (nombre de un vídeo de
+"fuentes_video" del pack: {"nombre": url o ruta}) y "desde" (segundo de inicio): el
+fondo es ese trozo de vídeo, recortado a vertical según "foco". Solo se descarga
+el trozo que hace falta (ffmpeg lee la URL a saltos), no el vídeo entero.
+
 Las imágenes se buscan en <pack>/fotos/ y en assets/capturas/<carpeta>/. Si el
 pack tiene "capturas": {"carpeta": ..., "zip": url, "credito": ...} y faltan,
 se descarga el zip (p.ej. el kit de prensa oficial de Rockstar) la primera vez.
@@ -350,6 +355,44 @@ def velo_oscuro(fuerza: float) -> Image.Image:
     return capa
 
 
+def recortar_clip(fuente: str, desde: float, dur: float, foco: float, salida: Path) -> Path:
+    """Saca `dur` segundos de `fuente` (URL o archivo) desde `desde`, ya en
+    vertical 1080x1920 (recorte centrado en `foco`) y sin sonido."""
+    if salida.exists() and salida.stat().st_size > 0:
+        return salida
+    zoom = 1.05
+    alto = int(H * zoom) // 2 * 2
+    filtro = (f"scale=-2:{alto},crop={W}:{H}:(iw-{W})*{min(max(foco, 0), 1):.3f}:(ih-{H})/2,"
+              f"fps={FPS},format=yuv420p")
+    print(f"     Trozo de vídeo {desde:.0f}s (+{dur:.1f}s)...")
+    resultado = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", f"{desde:.2f}", "-t", f"{dur + 0.5:.2f}", "-i", fuente,
+         "-vf", filtro, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(salida)],
+        capture_output=True, text=True)
+    if resultado.returncode != 0:
+        sys.exit(f"[ERROR] No pude sacar el trozo de vídeo de {fuente}: {resultado.stderr[-300:]}")
+    return salida
+
+
+class FondoVideo:
+    """Trozo de vídeo ya recortado a 1080x1920; da los fotogramas en orden."""
+
+    def __init__(self, clip: Path, fuerza: float):
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-v", "error", "-i", str(clip), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            stdout=subprocess.PIPE)
+        self.ultimo = None
+        self.velo = velo_oscuro(fuerza)
+
+    def frame(self, t: float, dur: float) -> Image.Image:
+        datos = self.proc.stdout.read(W * H * 3)
+        if len(datos) == W * H * 3:
+            self.ultimo = Image.frombytes("RGB", (W, H), datos)
+        lienzo = (self.ultimo or Image.new("RGB", (W, H), OSCURO)).convert("RGBA")
+        lienzo.alpha_composite(self.velo)
+        return lienzo
+
+
 class FondoFoto:
     """Imagen real a pantalla completa con zoom lento y un poco de desplazamiento."""
 
@@ -606,8 +649,12 @@ def renderizar(video: dict, tramos: list, duracion: float, salida: Path, marca: 
     inicios = [0.0] + [tramos[i][0] for i in range(1, len(escenas_d))]
     finales = inicios[1:] + [duracion]
     escenas = [Escena(e, pal, fin - ini) for e, ini, fin in zip(escenas_d, inicios, finales)]
-    fotos = {i: FondoFoto(ruta, escenas_d[i].get("foco", 0.5), 0.12 if escenas_d[i]["tipo"] == "foto" else 0.42)
-             for i, ruta in (imagenes or {}).items()}
+    def fondo_escena(i, ruta):
+        fuerza = 0.12 if escenas_d[i]["tipo"] == "foto" else 0.42
+        if escenas_d[i].get("video"):
+            return FondoVideo(ruta, fuerza - 0.05)
+        return FondoFoto(ruta, escenas_d[i].get("foco", 0.5), fuerza)
+    fotos = {i: fondo_escena(i, ruta) for i, ruta in (imagenes or {}).items()}
     sello = etiqueta_marca(pal, marca)
     rotulo_credito = capa_texto(credito, fuente_texto(30), color=(230, 230, 230), contorno=2) if credito else None
 
@@ -685,6 +732,16 @@ def hacer_video(pack: dict, video: dict, carpeta_salida: Path, prueba: bool, reh
     if duracion > fv.DURACION_MAXIMA:
         narracion, tramos, duracion = fv.acelerar(narracion, tramos, duracion, tmp)
     print(f"     {duracion:.1f} s")
+    # Escenas con fondo de vídeo: se saca solo el trozo que dura cada escena.
+    inicios = [0.0] + [tramos[i][0] for i in range(1, len(video["escenas"]))]
+    finales = inicios[1:] + [duracion]
+    for i, e in enumerate(video["escenas"]):
+        if e.get("video"):
+            fuente = pack.get("fuentes_video", {}).get(e["video"])
+            if not fuente:
+                sys.exit(f"[ERROR] El vídeo '{e['video']}' no está en \"videos\" de guiones.json")
+            imagenes[i] = recortar_clip(fuente, float(e.get("desde", 0)), finales[i] - inicios[i],
+                                        e.get("foco", 0.5), tmp / f"clip{i + 1}_{e['video']}_{e.get('desde', 0)}_{finales[i] - inicios[i]:.1f}.mp4")
 
     print("  2/5 Subtítulos...")
     # Subtítulos por encima de la franja que tapa TikTok abajo; con gato, por
