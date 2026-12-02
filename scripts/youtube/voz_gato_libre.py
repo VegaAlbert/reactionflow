@@ -45,6 +45,11 @@ PRONUNCIACION = {
     "streamer": "estrímer",
     "MeowSparky": "Miau Spárki",
     "Remote": "Rimóut",
+    "Take-Two": "Téik Tu",
+    "Life is passing me by": "Laif is pásin mi bai",
+    "Turtle Head": "Tértel Jed",
+    "Vercetti": "Verchéti",
+    "Key Lento": "Ki Lento",
 }
 
 _pipeline = None
