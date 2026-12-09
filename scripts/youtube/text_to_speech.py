@@ -77,9 +77,9 @@ INTRO_CLIPS_DIR = Path("./assets/gato_intros")
 # y añade la entrada aquí.
 SECONDARY_ELEVENLABS_VOICE_ID = "DUnzBkwtjRWXPr6wRbmL"
 
-# Voz de gato gratuita "GATO_1" (Kokoro, ver voz_gato_libre.py): es la voz por
-# defecto, sin ElevenLabs ni claves. Para volver a ElevenLabs, pon en el .env:
-#   VOZ_GATO=elevenlabs
+# La voz por defecto es la de ElevenLabs (la de siempre). Para usar la voz de
+# gato gratuita "GATO_1" (Kokoro, ver voz_gato_libre.py), pon en el .env:
+#   VOZ_GATO=libre
 LIBRE_VOICE_ID = "kokoro-gato1"
 INTRO_CLIPS_DIR_BY_VOICE = {
     SECONDARY_ELEVENLABS_VOICE_ID: Path("./assets/gato_intros_voice2"),
@@ -89,11 +89,11 @@ INTRO_CLIPS_DIR_BY_VOICE = {
 
 
 def usa_voz_libre() -> bool:
-    """True salvo que el .env diga VOZ_GATO=elevenlabs."""
+    """True solo si el .env dice VOZ_GATO=libre (por defecto, ElevenLabs)."""
     load_dotenv()
     import entorno
     entorno.cargar_env()
-    return os.getenv("VOZ_GATO", "libre").strip().lower() != "elevenlabs"
+    return os.getenv("VOZ_GATO", "elevenlabs").strip().lower() == "libre"
 
 
 def intro_clips_dir_for(voice_id: str | None) -> Path:
